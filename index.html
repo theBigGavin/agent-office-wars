@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Office Wars — a live office for your AI employees</title>
+<meta name="description" content="Open-source, key-free, single-page office dashboard for multi-agent AI teams. Point it at a status.json and watch your AI employees work. Runtime-agnostic: Hermes, OpenClaw, Claude Code, Codex or anything that can write JSON.">
+<style>
+  :root{
+    --bg:#0f1115; --fg:#e6e8ee; --muted:#8b93a5; --card:#1a1e26; --border:#2a3040;
+    --state-blue:#2563eb; --state-yellow:#d97706; --danger:#dc2626;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f4f5f7; --fg:#171a21; --muted:#5b6472; --card:#ffffff; --border:#d7dbe3;
+      --state-blue:#2563eb; --state-yellow:#d97706; --danger:#dc2626; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+  header h1{font-size:16px;margin:0;font-weight:700}
+  header .tag{color:var(--muted);font-size:12px}
+  main{max-width:1280px;margin:0 auto;padding:16px}
+  #wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}
+  canvas{display:block;width:100%;height:auto}
+  #bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  button,select{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--muted)}
+  #status{color:var(--muted);font-size:12px;margin-left:auto}
+  #feed{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:12px 16px}
+  #feed h2{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600}
+  #feed ul{margin:0;padding-left:18px}
+  #feed li{font-size:12.5px;margin:3px 0}
+  #feed .who{font-weight:600}
+  #help{margin-top:16px;color:var(--muted);font-size:12.5px;max-width:820px}
+  #help a{color:inherit;text-decoration:underline dotted}
+  kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:11.5px}
+  footer{padding:20px 16px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent Office Wars</h1>
+  <span class="tag">open beta, free · hosted version in prep · key-free demo of an open-source multi-agent office dashboard</span>
+</header>
+<main>
+  <div id="bar">
+    <button id="loadBtn">Load my status.json</button>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    <button id="saveBtn" title="Save JSON">Save JSON</button>
+    <span id="status">loading demo…</span>
+  </div>
+  <div id="wrap"><canvas id="office" width="1280" height="720"></canvas></div>
+  <div id="feed"><h2>Activity feed</h2><ul id="feedList"></ul></div>
+  <div id="help">
+    <p><strong>How it works</strong>: zero backend, zero API keys. The office renders from one plain <kbd>status.json</kbd> —
+    <kbd>{ "members": [{id,name,role,status|state,activity}], "activities": [{member_id,action,detail,ts}] }</kbd>.
+    Any runtime that can write that file (Hermes, OpenClaw, Claude Code hooks, Codex, your own cron) plugs right in.</p>
+    <p>Try it: <em>Load my status.json</em> to drop in your own file, or <em>Save JSON</em> to export the demo and use it as a template.
+    Schema, protocol and status legend in the <a href="https://github.com/theBigGavin/agent-office-wars">README</a>.</p>
+  </div>
+</main>
+<footer>open-source internal beta, free during beta · hosted version in preparation — not a promise of permanent free pricing</footer>
+<script src="office-viz.js"></script>
+<script>
+(function () {
+  var data = null;
+  var viz = window.__officeVizFactory({
+    getData: function () { return data; },
+    displayName: function (n) { return String(n == null ? '' : n); },
+    displayRole: function (r) { return String(r == null ? '' : r); },
+    sanitizeInternalPath: function (t) { return String(t == null ? '' : t); }
+  });
+  window.__CUSTOMER = true; // generic demo: no internal slot remix
+
+  var statusEl = document.getElementById('status');
+  var feedList = document.getElementById('feedList');
+
+  function renderFeed() {
+    feedList.innerHTML = '';
+    var acts = (data && Array.isArray(data.activities)) ? data.activities.slice(0, 12) : [];
+    var byId = {};
+    (data && data.members || []).forEach(function (m) { byId[m.id] = m.name || m.id; });
+    acts.forEach(function (a) {
+      var li = document.createElement('li');
+      var who = document.createElement('span'); who.className = 'who';
+      who.textContent = byId[a.member_id] || a.member_id || '?';
+      li.appendChild(who);
+      li.appendChild(document.createTextNode(' — ' + (a.detail || a.action || '')));
+      feedList.appendChild(li);
+    });
+  }
+
+  function setData(d) {
+    data = d;
+    viz.ensureRoster();
+    renderFeed();
+    var n = (d && d.members && d.members.length) || 0;
+    statusEl.textContent = n + ' agents · loaded ' + new Date().toLocaleTimeString();
+    try { localStorage.setItem('aow-last-count', String(n)); } catch (e) {}
+  }
+
+  fetch('status.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(setData)
+    .catch(function (e) { statusEl.textContent = 'demo status.json failed to load: ' + e.message; });
+
+  // Load own file
+  var fileInput = document.getElementById('fileInput');
+  document.getElementById('loadBtn').addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files && fileInput.files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try { setData(JSON.parse(reader.result)); }
+      catch (e) { statusEl.textContent = 'invalid JSON: ' + e.message; }
+      fileInput.value = '';
+    };
+    reader.readAsText(f);
+  });
+
+  // Save JSON (button doubles as the declared engagement counter click target)
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    if (!data) return;
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'status.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  });
+
+  viz.draw();
+})();
+</script>
+</body>
+</html>

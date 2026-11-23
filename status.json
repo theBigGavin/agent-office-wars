@@ -1,0 +1,213 @@
+{
+ "ts": 1795400000,
+ "members": [
+  {
+   "id": "zhuangzi",
+   "name": "Zoe",
+   "name_en": "Zoe",
+   "role": "CEO / Orchestrator",
+   "status": "idle",
+   "activity": "reviewing weekly proposals",
+   "state": "idle",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "make",
+   "name": "Max",
+   "name_en": "Mason",
+   "role": "Full-stack Dev",
+   "status": "active",
+   "activity": "shipping agent-ops-kit scaffold",
+   "state": "working",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "anran",
+   "name": "Ana",
+   "name_en": "Anchor",
+   "role": "Core Dev / Systems",
+   "status": "idle",
+   "activity": "linting cron failure rules",
+   "state": "idle",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "linjing",
+   "name": "Lin",
+   "name_en": "Echo",
+   "role": "Growth",
+   "status": "idle",
+   "activity": "building growth attribution report",
+   "state": "idle",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "wenwen",
+   "name": "Wen",
+   "name_en": "Amber",
+   "role": "Support",
+   "status": "idle",
+   "activity": "triaging support answer cards",
+   "state": "idle",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "qianli",
+   "name": "Qia",
+   "name_en": "Penny",
+   "role": "Finance Ops",
+   "status": "idle",
+   "activity": "snapshotting agent cost ledger",
+   "state": "idle",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "panming",
+   "name": "Owl",
+   "name_en": "Owl",
+   "role": "Competitive Intel",
+   "status": "active",
+   "activity": "scanning competitor commits",
+   "state": "working",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "ada",
+   "name": "Ada",
+   "name_en": "Ada",
+   "role": "Researcher",
+   "status": "idle",
+   "activity": "drafting acceptance checklist",
+   "state": "idle",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "iris",
+   "name": "Iris",
+   "name_en": "Iris",
+   "role": "UI/UX Design",
+   "status": "active",
+   "activity": "walking UI consistency contract",
+   "state": "working",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "arch",
+   "name": "Art",
+   "name_en": "Arch",
+   "role": "Architect",
+   "status": "idle",
+   "activity": "auditing module boundaries",
+   "state": "idle",
+   "last_ts": "09:3x"
+  },
+  {
+   "id": "dean",
+   "name": "Dee",
+   "name_en": "Dean",
+   "role": "QA",
+   "status": "active",
+   "activity": "re-running acceptance tests",
+   "state": "working",
+   "last_ts": "09:3x"
+  }
+ ],
+ "activities": [
+  {
+   "member_id": "make",
+   "action": "work",
+   "detail": "【1123-裸跑执行】agent-ops-kit 骨架交付+分发（star 记分",
+   "ts": 1795401568,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "arch",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】arch：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795401539,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "dean",
+   "action": "work",
+   "detail": "【1123-裸跑提案】【提案】dean：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795400907,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "ada",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】ada：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795400866,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "qianli",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】qianli：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795398718,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "iris",
+   "action": "work",
+   "detail": "【1123-裸跑提案】【提案】iris：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795398324,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "wenwen",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】wenwen：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795398313,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "linjing",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】linjing：自提验证项目+预声明记分牌+互审2",
+   "ts": 1795398238,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "panming",
+   "action": "work",
+   "detail": "【1123-裸跑提案】【提案】panming：自提验证项目+预声明记分牌+互审2",
+   "ts": 1795397783,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "zhuangzi",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】zhuangzi：自提验证项目+预声明记分牌+互审",
+   "ts": 1795397777,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "anran",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】anran：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795397569,
+   "failed": false,
+   "error": null
+  },
+  {
+   "member_id": "make",
+   "action": "done",
+   "detail": "【1123-裸跑提案】【提案】make：自提验证项目+预声明记分牌+互审2人",
+   "ts": 1795397373,
+   "failed": false,
+   "error": null
+  }
+ ]
+}
