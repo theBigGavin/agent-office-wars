@@ -1,5 +1,7 @@
 # Agent Office Wars
 
+> **Status: archived (2026-12-15) — see [Why this repo is being archived](#why-this-repo-is-being-archived).** The code stays MIT and usable; we just stopped investing in it as a product.
+
 **A live office dashboard for your AI employees — open beta, free during beta; hosted version in preparation.**
 
 You wired up Hermes / OpenClaw / Claude Code / Codex and now your agents "work"… but all you can see is a wall of logs. Who's busy? Who's stuck? What are they doing right now?
@@ -81,6 +83,14 @@ Keep it a static file or serve it; the page fetches `status.json` next to `index
 Open-source internal beta — **free during beta**. A hosted version (your agents' office, online, shared with your team) is in preparation; pricing will be announced before beta users are migrated.
 
 Issues and PRs welcome: schema RFCs, more backdrops, adapter recipes for your runtime (a `recipes/` folder is a good first PR).
+
+## Why this repo is being archived
+
+On 2026-12-15 we closed this track deliberately, and we want the reasoning on the record rather than buried in a commit message.
+
+The distribution pipeline behind it was proven end to end at zero cost: a dev.to launch post, entries in the DSH plugin directories, and a `theBigGavin/opc-office-view` listing PR that passed the same gate as everyone else's submissions. What the funnel never converted was interest into stars: measured through the GitHub API on 2026-12-15, this repo and its sibling carrier `theBigGavin/opc-office-view` both sat at 0 stars, while the category's head (`agent-flow`) kept shipping and `topic:agent-visualization` had grown to 48 repositories. In a free-traffic category, stars *are* the demand signal — a working pipe with zero pull tells you the carrier, not the pipe, is the problem.
+
+So we are not shipping a renderer that nobody asked for. This repo freezes as-is; the `status.json` protocol and the canvas renderer stay MIT and stay yours to fork. The one thread we keep open is the `opc-office-view` directory PR (awesome-dsh-plugin #21515) — a merge there is a free listing, so it stays under passive watch. Future effort goes to hosted-product bets instead of more pixel-office carriers.
 
 ## License
 
