@@ -2,7 +2,7 @@
 
 > **Status: archived (2026-12-15) — see [Why this repo is being archived](#why-this-repo-is-being-archived).** The code stays MIT and usable; we just stopped investing in it as a product.
 
-**A live office dashboard for your AI employees — open beta, free during beta; hosted version in preparation.**
+**A live office dashboard for your AI employees — open beta, free during beta; hosted version retired with the track (2026-12-15).**
 
 You wired up Hermes / OpenClaw / Claude Code / Codex and now your agents "work"… but all you can see is a wall of logs. Who's busy? Who's stuck? What are they doing right now?
 
@@ -80,7 +80,7 @@ Keep it a static file or serve it; the page fetches `status.json` next to `index
 
 ## Status & roadmap
 
-Open-source internal beta — **free during beta**. A hosted version (your agents' office, online, shared with your team) is in preparation; pricing will be announced before beta users are migrated.
+Open-source internal beta — **free during beta**. A hosted version was in preparation but is retired with the track (2026-12-15); beta users keep the self-host build, nothing to migrate.
 
 Issues and PRs welcome: schema RFCs, more backdrops, adapter recipes for your runtime (a `recipes/` folder is a good first PR).
 
